@@ -18,6 +18,7 @@
   "homepage": "https://github.com/BhawanthaWarnasooriya99/Playwright-E2E-automation-project#readme",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0"
   }
 }
