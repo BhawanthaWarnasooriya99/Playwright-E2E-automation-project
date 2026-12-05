@@ -5,6 +5,9 @@ export class SignupPage {
     readonly page: Page;
 
     //Locators
+    readonly categoryText: Locator;
+    readonly featuredItemsText: Locator;
+    readonly navbarSignUpLoginButton: Locator;
     readonly newUserSignupText: Locator;
     readonly nameInputField: Locator;
     readonly emailInputField: Locator
@@ -20,10 +23,25 @@ export class SignupPage {
         this.page = page;
 
         //Initialize locators
+        this.categoryText = page.getByRole('heading', { name: 'Category' });
+        this.featuredItemsText = page.getByRole('heading', { name: 'Features Items' });
+        this.navbarSignUpLoginButton = page.getByText('Signup / Login', { exact: true });
         this.newUserSignupText = page.getByText('New User Signup!', { exact: true });
         this.nameInputField = page.getByPlaceholder('Name', { exact: true });
         this.emailInputField = page.locator("//input[@data-qa='signup-email']");
         this.signupButton = page.getByRole('button', { name: 'Signup' });
+    };
+
+    //verify the home page is loaded correctly by checking the presence of the "Category" and "Features Items" text
+    async verifyHomePageIsLoaded() {
+        await expect(this.categoryText).toBeVisible();
+        await expect(this.featuredItemsText).toBeVisible();
+    };
+
+    //Click the "Signup / Login" button in the navbar
+    async clickNavbarSignUpLoginButton() {
+        await this.navbarSignUpLoginButton.click();
+        
     };
 
     //navigate to the login page
