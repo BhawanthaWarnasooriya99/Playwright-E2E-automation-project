@@ -34,19 +34,21 @@ export class SignupPage {
 
     //verify the home page is loaded correctly by checking the presence of the "Category" and "Features Items" text
     async verifyHomePageIsLoaded() {
+        await expect(this.page).toHaveURL('/');
+        await expect(this.page).toHaveTitle('Automation Exercise');
         await expect(this.categoryText).toBeVisible();
         await expect(this.featuredItemsText).toBeVisible();
     };
 
     //Click the "Signup / Login" button in the navbar
     async clickNavbarSignUpLoginButton() {
+        await expect(this.navbarSignUpLoginButton).toBeVisible();
         await this.navbarSignUpLoginButton.click();
-        
-    };
-
-    //navigate to the login page
-    async navigateTologinPage(page: Page) {
-        await page.goto('/login');
+        await expect(this.page).toHaveURL('/login');
+        // await expect(this.newUserSignupText).toBeVisible();
+        // await expect(this.nameInputField).toBeVisible();
+        // await expect(this.emailInputField).toBeVisible();
+        // await expect(this.signupButton).toBeVisible();
     };
 
     //Fill the signup form
@@ -60,10 +62,10 @@ export class SignupPage {
         await this.signupButton.click();
     };
 
-    //after successful signup, navigate to the signup page and create account page
-    async navigateToCreateAccountPage(page: Page) {
-        expect(page.url()).toContain('/signup');
-    };
+    // //after successful signup, navigate to the signup page and create account page
+    // async navigateToCreateAccountPage(page: Page) {
+    //     expect(page.url()).toContain('/signup');
+    // };
 
 
 

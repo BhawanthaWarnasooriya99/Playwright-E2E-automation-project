@@ -21,12 +21,20 @@ test.describe('Signup Page Tests', () => {
         await signupPage.clickNavbarSignUpLoginButton();
     });
 
-    // test('Verify that the user can successfully sign up with valid credentials', async ({page}) => {
+    test('3. Verify "New User Signup!" is visible', async ({page}) => {
+        await signupPage.clickNavbarSignUpLoginButton();
+        await expect(signupPage.newUserSignupText).toBeVisible();
+        await expect(signupPage.nameInputField).toBeVisible();
+        await expect(signupPage.emailInputField).toBeVisible();
+        await expect(signupPage.signupButton).toBeVisible();
+    });
 
-    //     await signupPage.navigateTologinPage(page);
-    //     //verify the presence of the "New User Signup!" text
+    // test('4. Enter name and email address ', async ({page}) => {
+    //     await signupPage.clickNavbarSignUpLoginButton();
     //     await expect(signupPage.newUserSignupText).toBeVisible();
-
+    //     await expect(signupPage.nameInputField).toBeVisible();
+    //     await expect(signupPage.emailInputField).toBeVisible();
+    //     await expect(signupPage.signupButton).toBeVisible();
     // });
 
 });    
