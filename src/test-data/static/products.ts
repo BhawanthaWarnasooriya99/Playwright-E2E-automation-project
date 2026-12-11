@@ -1,0 +1,1 @@
+/*fixed values that never change (product names, messages) */

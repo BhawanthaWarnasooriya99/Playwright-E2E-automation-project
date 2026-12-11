@@ -12,11 +12,11 @@ export class SignupPage {
     readonly nameInputField: Locator;
     readonly emailInputField: Locator
     readonly signupButton: Locator;
+    readonly enterAccountInformationNameText: Locator;
 
-    // readonly enterAccountInformationNameText: Locator;
     // readonly titleMrRadioButton: Locator;
     // readonly titleMrsRadioButton: Locator;
-    // readonly 
+    // readonly
 
     constructor(page: Page) {
 
@@ -30,6 +30,10 @@ export class SignupPage {
         this.nameInputField = page.getByPlaceholder('Name', { exact: true });
         this.emailInputField = page.locator("//input[@data-qa='signup-email']");
         this.signupButton = page.getByRole('button', { name: 'Signup' });
+        this.enterAccountInformationNameText = page.getByRole('heading', { name: 'Enter Account Information' });
+
+
+
     };
 
     //verify the home page is loaded correctly by checking the presence of the "Category" and "Features Items" text
@@ -62,10 +66,17 @@ export class SignupPage {
         await this.signupButton.click();
     };
 
-    // //after successful signup, navigate to the signup page and create account page
-    // async navigateToCreateAccountPage(page: Page) {
-    //     expect(page.url()).toContain('/signup');
-    // };
+    //after successful signup, navigate to the signup page and create account page
+    async navigateToCreateAccountPage(page: Page) {
+        await expect(this.page).toHaveURL('/signup');
+        await expect(this.enterAccountInformationNameText).toBeVisible();
+    };
+
+    //Fill the account information form
+    async fillAccountInformationForm() {
+        // await this.titleMrRadioButton.check();
+        // await this.titleMrsRadioButton.check();
+    }
 
 
 
