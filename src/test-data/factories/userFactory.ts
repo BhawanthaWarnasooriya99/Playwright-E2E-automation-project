@@ -10,6 +10,19 @@ export interface DateOfBirth {
     year: string;    // e.g. '1990'
 }
 
+export interface Address {
+    firstName: string;
+    lastName: string;
+    company: string;
+    address: string;
+    address2: string;
+    country: string;
+    state: string;
+    city: string;
+    zipcode: string;
+    mobileNumber: string;
+}
+
 export interface User {
     name: string;
     email: string;
@@ -17,6 +30,7 @@ export interface User {
     title: Title;
     password: string;
     dateOfBirth: DateOfBirth;
+    address: Address;
 }
 
 export function createUser(overrides: Partial<User> = {}): User {
@@ -32,6 +46,19 @@ export function createUser(overrides: Partial<User> = {}): User {
             month: dob.toLocaleString('en-US', { month: 'long' }),
             year: String(dob.getFullYear()),
         },
+        address: {
+            firstName: faker.person.firstName(),
+            lastName: faker.person.lastName(),
+            company: faker.company.name(),
+            address: faker.location.streetAddress(),
+            address2: faker.location.secondaryAddress(),
+            country: 'United States',   // must match an option in the dropdown
+            state: faker.location.state(),
+            city: faker.location.city(),
+            zipcode: faker.location.zipCode('#####'),
+            mobileNumber: faker.string.numeric(10),
+        },
+
         ...overrides,
     };
 }

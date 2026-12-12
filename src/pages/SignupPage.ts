@@ -1,5 +1,5 @@
 import {expect, Locator, Page} from '@playwright/test';
-import { DateOfBirth, Title } from '../test-data/factories/userFactory';
+import { Address, DateOfBirth, Title } from '../test-data/factories/userFactory';
 
 export class SignupPage { 
 
@@ -25,6 +25,23 @@ export class SignupPage {
     readonly signupForOurNewsletterCheckbox: Locator;
     readonly receiveSpecialOffersCheckbox: Locator;
 
+    readonly firstNameInputField: Locator;
+    readonly lastNameInputField: Locator;
+    readonly companyInputField: Locator;
+    readonly addressInputField: Locator;
+    readonly address2InputField: Locator;
+    readonly countryDropdown: Locator
+    readonly stateInputField: Locator;
+    readonly cityInputField: Locator;
+    readonly zipcodeInputField: Locator;
+    readonly mobileNumberInputField: Locator
+    readonly createAccountButton: Locator;
+
+    readonly accountCreatedText: Locator;
+    readonly continueButton: Locator;
+
+    readonly deleteAccountButton: Locator;
+    readonly accountDeletedText: Locator;
 
 
     constructor(page: Page) {
@@ -52,6 +69,23 @@ export class SignupPage {
         this.signupForOurNewsletterCheckbox = page.getByRole('checkbox', { name: 'Sign up for our newsletter!' });
         this.receiveSpecialOffersCheckbox = page.getByRole('checkbox', { name: 'Receive special offers from our partners!' });
 
+        this.firstNameInputField = page.locator('[name="first_name"]');
+        this.lastNameInputField = page.getByRole('textbox', { name: 'Last name *' });
+        this.companyInputField = page.getByLabel('Company', { exact: true });
+        this.addressInputField = page.getByLabel('Address * (Street address, P.O. Box, Company name, etc.)', { exact: true });
+        this.address2InputField = page.getByRole('textbox', { name: 'Address 2' });
+        this.countryDropdown = page.locator("//select[@id='country']");
+        this.stateInputField = page.locator("//input[@id='state']");
+        this.cityInputField = page.locator("//input[@id='city']");
+        this.zipcodeInputField = page.locator("//input[@id='zipcode']");
+        this.mobileNumberInputField = page.getByRole('textbox', { name: 'Mobile Number *' });
+        this.createAccountButton = page.getByRole('button', { name: 'Create Account' });
+    
+        this.accountCreatedText = page.getByRole('heading', { name: 'Account Created!' });
+        this.continueButton = page.getByRole('link', { name: 'Continue' });
+    
+        this.deleteAccountButton = page.getByRole('link', { name: 'Delete Account' });
+        this.accountDeletedText = page.getByRole('heading', { name: 'Account Deleted!' });
     };
 
     //verify the home page is loaded correctly by checking the presence of the "Category" and "Features Items" text
@@ -130,8 +164,58 @@ export class SignupPage {
         await expect(this.receiveSpecialOffersCheckbox).toBeChecked();
     };
 
+    //Fill the address information form
+    async fillAddressInformationForm(data: Address) {
+        await this.firstNameInputField.fill(data.firstName);
+        await this.lastNameInputField.fill(data.lastName);
+        await this.companyInputField.fill(data.company);
+        await this.addressInputField.fill(data.address);
+        await this.address2InputField.fill(data.address2);
+        await this.countryDropdown.selectOption({ label: data.country });
+        await this.stateInputField.fill(data.state);
+        await this.cityInputField.fill(data.city);
+        await this.zipcodeInputField.fill(data.zipcode);
+        await this.mobileNumberInputField.fill(data.mobileNumber);
+    };
 
+    //Click the "Create Account" button
+    async clickCreateAccountButton() {
+        await this.createAccountButton.click();
+    };
 
+    //Verify that the "Account Created!" text is visible
+    async verifyAccountCreatedTextIsVisible() {
+        await expect(this.page).toHaveURL('/account_created');
+        await expect(this.accountCreatedText).toBeVisible();
+    };
 
+    //Click the "Continue" button
+    async clickContinueButton() {
+        await this.continueButton.click();
+        await expect(this.page).toHaveURL('/');
+    };
+
+    //Verify that the user is logged in
+    async verifyUserIsLoggedIn(name: string) {
+        const loggedInAsText = this.page.getByText(`Logged in as ${name}`, { exact: true });
+        await expect(loggedInAsText).toBeVisible();
+    };
+
+    //Click the "Delete Account" button
+    async clickDeleteAccountButton() {
+        await this.deleteAccountButton.click();
+    };
+
+    //Verify that the "Account Deleted!" text is visible
+    async verifyAccountDeletedTextIsVisible() {
+        await expect(this.page).toHaveURL('/delete_account');
+        await expect(this.accountDeletedText).toBeVisible();
+    };
+
+    //Click the "Continue" button after account deletion
+    async clickContinueButtonAfterAccountDeletion() {
+        await this.continueButton.click();
+        await expect(this.page).toHaveURL('/');
+    };
 
 }
