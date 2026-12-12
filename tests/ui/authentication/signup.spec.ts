@@ -166,7 +166,7 @@ test.describe('Signup Page Tests', () => {
         await signupPage.verifyAccountCreatedTextIsVisible();
     });
 
-    test('9. Verify that Logged in as username is visible after click continue button', async ({page}) => {
+    test('10. Verify that Logged in as username is visible after click continue button', async ({page}) => {
         const newUser = createUser();
 
         await signupPage.clickNavbarSignUpLoginButton();
@@ -203,7 +203,7 @@ test.describe('Signup Page Tests', () => {
         await signupPage.verifyUserIsLoggedIn(newUser.name);
     });
 
-    test('10. Verify clicking delete account button then ACCOUNT DELETED is visible and click Continue button to direct to home page', async ({page}) => {
+    test('11. Verify clicking delete account button then ACCOUNT DELETED is visible and click Continue button to direct to home page', async ({page}) => {
         const newUser = createUser();
 
         await signupPage.clickNavbarSignUpLoginButton();
