@@ -1,6 +1,7 @@
-import {test, expect} from '@playwright/test';
+//import {test, expect} from '@playwright/test';
+import { test, expect } from '../../../src/fixtures/baseTest';
 import {SignupPage} from '../../../src/pages/SignupPage';
-import {createUser} from '../../../src/test-data/userFactory';
+import {createUser} from '../../../src/test-data/factories/userFactory';
 
 
 test.describe('Signup Page Tests', () => {
@@ -61,9 +62,50 @@ test.describe('Signup Page Tests', () => {
         
         await signupPage.navigateToCreateAccountPage(page);
 
-
+        await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
 
     });
+
+    test('6. Verify Select checkbox Sign up for our newsletter', async ({page}) => {
+        const newUser = createUser();
+
+        await signupPage.clickNavbarSignUpLoginButton();
+        await expect(signupPage.newUserSignupText).toBeVisible();
+
+        await signupPage.fillSignupForm(newUser.name, newUser.email);
+        await expect(signupPage.nameInputField).toHaveValue(newUser.name);
+        await expect(signupPage.emailInputField).toHaveValue(newUser.email);
+
+        await signupPage.clickSignupButton();
+        
+        await signupPage.navigateToCreateAccountPage(page);
+
+        await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
+
+        await signupPage.clickSignupForOurNewsletterCheckbox();
+
+    });
+
+    test('7. Select checkbox Receive special offers from our partners', async ({page}) => {
+        const newUser = createUser();
+
+        await signupPage.clickNavbarSignUpLoginButton();
+        await expect(signupPage.newUserSignupText).toBeVisible();
+
+        await signupPage.fillSignupForm(newUser.name, newUser.email);
+        await expect(signupPage.nameInputField).toHaveValue(newUser.name);
+        await expect(signupPage.emailInputField).toHaveValue(newUser.email);
+
+        await signupPage.clickSignupButton();
+        
+        await signupPage.navigateToCreateAccountPage(page);
+
+        await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
+
+        await signupPage.clickReceiveSpecialOffersCheckbox();
+
+    });
+
 
 
 });    
