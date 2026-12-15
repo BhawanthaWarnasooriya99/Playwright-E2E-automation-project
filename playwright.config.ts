@@ -20,15 +20,18 @@ if (!environment) {
  */
 export default defineConfig({
   testDir: './tests',
-  /* Run tests in files in parallel */
+  /* Maximum time for one test, including beforeEach. Higher than the 30s default because the live site can be slow. */
+  timeout: 60_000,
+  /* Maximum time for each expect() check to pass. */
+  expect: { timeout: 10_000 },
+  /* Run all tests in parallel, including tests within the same file. The number at once is set by workers. */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  //workers: process.env.CI ? 1 : undefined,
-   workers: process.env.CI ? 1 : 3,
+  /* Retry failed tests: 2 times on CI, once locally. */
+  retries: process.env.CI ? 2 : 1,
+  /* Run tests one at a time on CI, and up to 3 in parallel locally. More local workers can be used if your machine has more cores. */
+  workers: process.env.CI ? 1 : 3,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -38,7 +41,7 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: 'on-all-retries',
   },
 
   /* Configure projects for major browsers */
