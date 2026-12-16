@@ -84,14 +84,6 @@ Failed tests are retried once locally and twice on CI. Screenshots and traces ar
 
 GitHub Actions runs the suite on pushes and pull requests to `main`, and it can be started manually from the Actions tab. The HTML report and test results are uploaded as artifacts and kept for 14 days.
 
-## Roadmap
-
-Planned, not built yet:
-
-- [ ] Login with valid and invalid credentials
-- [ ] Logout
-- [ ] Products, cart and checkout
-- [ ] API tests
 
 ## License
 
