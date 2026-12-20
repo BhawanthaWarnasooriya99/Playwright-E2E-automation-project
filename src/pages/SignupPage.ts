@@ -1,14 +1,12 @@
 import {expect, Locator, Page} from '@playwright/test';
 import { Address, DateOfBirth, Title } from '../test-data/factories/userFactory';
+import { BasePage } from './BasePage';
 
-export class SignupPage { 
+export class SignupPage extends BasePage{ 
 
-    readonly page: Page;
+    //readonly page: Page;
 
     //Locators
-    readonly categoryText: Locator;
-    readonly featuredItemsText: Locator;
-    readonly navbarSignUpLoginButton: Locator;
     readonly newUserSignupText: Locator;
     readonly nameInputField: Locator;
     readonly emailInputField: Locator
@@ -38,20 +36,14 @@ export class SignupPage {
     readonly createAccountButton: Locator;
 
     readonly accountCreatedText: Locator;
-    readonly continueButton: Locator;
-
-    readonly deleteAccountButton: Locator;
-    readonly accountDeletedText: Locator;
 
 
     constructor(page: Page) {
 
-        this.page = page;
+        super(page);
+        //this.page = page;
 
         //Initialize locators
-        this.categoryText = page.getByRole('heading', { name: 'Category' });
-        this.featuredItemsText = page.getByRole('heading', { name: 'Features Items' });
-        this.navbarSignUpLoginButton = page.getByText('Signup / Login', { exact: true });
         this.newUserSignupText = page.getByText('New User Signup!', { exact: true });
         this.nameInputField = page.getByPlaceholder('Name', { exact: true });
         this.emailInputField = page.locator("//input[@data-qa='signup-email']");
@@ -82,31 +74,10 @@ export class SignupPage {
         this.createAccountButton = page.getByRole('button', { name: 'Create Account' });
     
         this.accountCreatedText = page.getByRole('heading', { name: 'Account Created!' });
-        this.continueButton = page.getByRole('link', { name: 'Continue' });
+        
+    };
+
     
-        this.deleteAccountButton = page.getByRole('link', { name: 'Delete Account' });
-        this.accountDeletedText = page.getByRole('heading', { name: 'Account Deleted!' });
-    };
-
-    //verify the home page is loaded correctly by checking the presence of the "Category" and "Features Items" text
-    async verifyHomePageIsLoaded() {
-        await expect(this.page).toHaveURL('/');
-        await expect(this.page).toHaveTitle('Automation Exercise');
-        await expect(this.categoryText).toBeVisible();
-        await expect(this.featuredItemsText).toBeVisible();
-    };
-
-    //Click the "Signup / Login" button in the navbar
-    async clickNavbarSignUpLoginButton() {
-        await expect(this.navbarSignUpLoginButton).toBeVisible();
-        await this.navbarSignUpLoginButton.click();
-        await expect(this.page).toHaveURL('/login');
-        // await expect(this.newUserSignupText).toBeVisible();
-        // await expect(this.nameInputField).toBeVisible();
-        // await expect(this.emailInputField).toBeVisible();
-        // await expect(this.signupButton).toBeVisible();
-    };
-
     //Fill the signup form
     async fillSignupForm(name: string, email: string) {
         await this.nameInputField.fill(name);
@@ -119,7 +90,7 @@ export class SignupPage {
     };
 
     //after successful signup, navigate to the signup page and create account page
-    async navigateToCreateAccountPage(page: Page) {
+    async verifyCreateAccountPageIsVisible() {
         await expect(this.page).toHaveURL('/signup');
         await expect(this.enterAccountInformationNameText).toBeVisible();
     };
@@ -189,33 +160,4 @@ export class SignupPage {
         await expect(this.accountCreatedText).toBeVisible();
     };
 
-    //Click the "Continue" button
-    async clickContinueButton() {
-        await this.continueButton.click();
-        await expect(this.page).toHaveURL('/');
-    };
-
-    //Verify that the user is logged in
-    async verifyUserIsLoggedIn(name: string) {
-        const loggedInAsText = this.page.getByText(`Logged in as ${name}`, { exact: true });
-        await expect(loggedInAsText).toBeVisible();
-    };
-
-    //Click the "Delete Account" button
-    async clickDeleteAccountButton() {
-        await this.deleteAccountButton.click();
-    };
-
-    //Verify that the "Account Deleted!" text is visible
-    async verifyAccountDeletedTextIsVisible() {
-        await expect(this.page).toHaveURL('/delete_account');
-        await expect(this.accountDeletedText).toBeVisible();
-    };
-
-    //Click the "Continue" button after account deletion
-    async clickContinueButtonAfterAccountDeletion() {
-        await this.continueButton.click();
-        await expect(this.page).toHaveURL('/');
-    };
-
-}
+};

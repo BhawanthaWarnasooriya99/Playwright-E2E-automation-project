@@ -1,4 +1,3 @@
-//import {test, expect} from '@playwright/test';
 import { test, expect } from '../../../src/fixtures/baseTest';
 
 test.describe('Signup Page Tests', () => {
@@ -23,7 +22,7 @@ test.describe('Signup Page Tests', () => {
         await expect(signupPage.signupButton).toBeVisible();
     });
 
-    test('4. Verify enter name, email address and click Signup button user navigated to create account page', async ({page, signupPage, newUser}) => {
+    test('4. Verify enter name, email address and click Signup button user navigated to create account page', async ({signupPage, newUser}) => {
    
         await signupPage.clickNavbarSignUpLoginButton();
         await expect(signupPage.newUserSignupText).toBeVisible();
@@ -34,10 +33,10 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickSignupButton();
         
-        await signupPage.navigateToCreateAccountPage(page);
+        await signupPage.verifyCreateAccountPageIsVisible();
     });
 
-    test('5. Verify fill details Title, Name, Email, Password, Date of birth', async ({page, signupPage, newUser}) => {
+    test('5. Verify fill details Title, Name, Email, Password, Date of birth', async ({signupPage, newUser}) => {
 
         await signupPage.clickNavbarSignUpLoginButton();
         await expect(signupPage.newUserSignupText).toBeVisible();
@@ -48,12 +47,12 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickSignupButton();
         
-        await signupPage.navigateToCreateAccountPage(page);
+        await signupPage.verifyCreateAccountPageIsVisible();
 
         await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
     });
 
-    test('6. Verify Select checkbox Sign up for our newsletter', async ({page, signupPage, newUser}) => {
+    test('6. Verify Select checkbox Sign up for our newsletter', async ({signupPage, newUser}) => {
 
         await signupPage.clickNavbarSignUpLoginButton();
         await expect(signupPage.newUserSignupText).toBeVisible();
@@ -64,14 +63,14 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickSignupButton();
         
-        await signupPage.navigateToCreateAccountPage(page);
+        await signupPage.verifyCreateAccountPageIsVisible();
 
         await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
 
         await signupPage.clickSignupForOurNewsletterCheckbox();
     });
 
-    test('7. Select checkbox Receive special offers from our partners', async ({page, signupPage, newUser}) => {
+    test('7. Select checkbox Receive special offers from our partners', async ({signupPage, newUser}) => {
 
         await signupPage.clickNavbarSignUpLoginButton();
         await expect(signupPage.newUserSignupText).toBeVisible();
@@ -82,14 +81,14 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickSignupButton();
         
-        await signupPage.navigateToCreateAccountPage(page);
+        await signupPage.verifyCreateAccountPageIsVisible();
 
         await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
 
         await signupPage.clickReceiveSpecialOffersCheckbox();
     });
 
-    test('8. Verify fill details First name, Last name, Company, Address, Address2, Country, State, City, Zipcode, Mobile Number', async ({page, signupPage, newUser}) => {
+    test('8. Verify fill details First name, Last name, Company, Address, Address2, Country, State, City, Zipcode, Mobile Number', async ({signupPage, newUser}) => {
      
         await signupPage.clickNavbarSignUpLoginButton();
         await expect(signupPage.newUserSignupText).toBeVisible();
@@ -100,7 +99,7 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickSignupButton();
         
-        await signupPage.navigateToCreateAccountPage(page);
+        await signupPage.verifyCreateAccountPageIsVisible();
 
         await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
 
@@ -118,8 +117,7 @@ test.describe('Signup Page Tests', () => {
         await expect(signupPage.mobileNumberInputField).toHaveValue(newUser.address.mobileNumber);
     });
 
-
-    test('9. Verify that Account created is visible after click create account button', async ({page, signupPage, newUser}) => {
+    test('9. Verify that Account created is visible after click create account button', async ({signupPage, newUser}) => {
 
         await signupPage.clickNavbarSignUpLoginButton();
         await expect(signupPage.newUserSignupText).toBeVisible();
@@ -130,7 +128,7 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickSignupButton();
         
-        await signupPage.navigateToCreateAccountPage(page);
+        await signupPage.verifyCreateAccountPageIsVisible();
 
         await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
 
@@ -151,7 +149,7 @@ test.describe('Signup Page Tests', () => {
         await signupPage.verifyAccountCreatedTextIsVisible();
     });
 
-    test('10. Verify that Logged in as username is visible after click continue button', async ({page, signupPage, newUser}) => {
+    test('10. Verify that Logged in as username is visible after click continue button', async ({signupPage, newUser}) => {
 
         await signupPage.clickNavbarSignUpLoginButton();
         await expect(signupPage.newUserSignupText).toBeVisible();
@@ -162,7 +160,7 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickSignupButton();
         
-        await signupPage.navigateToCreateAccountPage(page);
+        await signupPage.verifyCreateAccountPageIsVisible();
 
         await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
 
@@ -187,7 +185,7 @@ test.describe('Signup Page Tests', () => {
         await signupPage.verifyUserIsLoggedIn(newUser.name);
     });
 
-    test('11. Verify clicking delete account button then ACCOUNT DELETED is visible and click Continue button to direct to home page', async ({page, signupPage, newUser}) => {
+    test('11. Verify clicking delete account button then ACCOUNT DELETED is visible and click Continue button to direct to home page', async ({signupPage, newUser}) => {
 
         await signupPage.clickNavbarSignUpLoginButton();
         await expect(signupPage.newUserSignupText).toBeVisible();
@@ -198,7 +196,7 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickSignupButton();
         
-        await signupPage.navigateToCreateAccountPage(page);
+        await signupPage.verifyCreateAccountPageIsVisible();
 
         await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
 
@@ -224,8 +222,7 @@ test.describe('Signup Page Tests', () => {
 
         await signupPage.clickDeleteAccountButton();
         await signupPage.verifyAccountDeletedTextIsVisible();
-        await signupPage.clickContinueButtonAfterAccountDeletion();
+        await signupPage.clickContinueButton();
     });
-
 
 });    

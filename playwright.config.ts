@@ -28,10 +28,10 @@ export default defineConfig({
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry failed tests: 2 times on CI, once locally. */
-  retries: process.env.CI ? 2 : 1,
-  /* Run tests one at a time on CI, and up to 3 in parallel locally. More local workers can be used if your machine has more cores. */
-  workers: process.env.CI ? 1 : 3,
+  /* Retry failed tests: 2 times on CI, 2 times in locally as well. */
+  retries: process.env.CI ? 2 : 2,
+  /* Run tests one at a time on CI, and also 1 in parallel locally. More local workers can be used if your machine has more cores. */
+  workers: process.env.CI ? 1 : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
