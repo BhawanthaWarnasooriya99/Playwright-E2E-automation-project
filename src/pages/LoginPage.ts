@@ -10,6 +10,7 @@ export class LoginPage extends BasePage{
     readonly emailInputField: Locator;
     readonly passwordInputField: Locator;
     readonly loginButton: Locator
+    readonly incorrectEmailPasswordErrorMessage: Locator;
     
 
     constructor(page: Page) {
@@ -21,6 +22,7 @@ export class LoginPage extends BasePage{
         this.emailInputField = page.locator('input[data-qa="login-email"]');
         this.passwordInputField = page.locator('input[data-qa="login-password"]');
         this.loginButton = page.getByRole('button', { name: 'Login' });
+        this.incorrectEmailPasswordErrorMessage = page.getByText('Your email or password is incorrect!', { exact: true });
 
     };
 
@@ -32,8 +34,17 @@ export class LoginPage extends BasePage{
         await this.passwordInputField.fill(password);
         await expect(this.loginButton).toBeVisible();
         await this.loginButton.click();
+    };
+
+    //verify user naviagted to the home page
+    async verifyNavigatedToHomePage() {
         await expect(this.page).toHaveURL('/');
     };
 
+    //verify the error message disply
+    async verifyLoginErrorIsVisible() {
+        await expect(this.page).toHaveURL('/login');
+        await expect(this.incorrectEmailPasswordErrorMessage).toBeVisible();
+    };
 
 };  

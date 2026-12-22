@@ -1,5 +1,5 @@
 import {expect, Locator, Page} from '@playwright/test';
-import { Address, DateOfBirth, Title } from '../test-data/factories/userFactory';
+import { Address, DateOfBirth, Title, User} from '../test-data/factories/userFactory';
 import { BasePage } from './BasePage';
 
 export class SignupPage extends BasePage{ 
@@ -36,6 +36,7 @@ export class SignupPage extends BasePage{
     readonly createAccountButton: Locator;
 
     readonly accountCreatedText: Locator;
+    readonly emailAddressAlreadyExistErrorMessage: Locator;
 
 
     constructor(page: Page) {
@@ -74,6 +75,7 @@ export class SignupPage extends BasePage{
         this.createAccountButton = page.getByRole('button', { name: 'Create Account' });
     
         this.accountCreatedText = page.getByRole('heading', { name: 'Account Created!' });
+        this.emailAddressAlreadyExistErrorMessage = page.getByText('Email Address already exist!', { exact: true });
         
     };
 
@@ -159,5 +161,26 @@ export class SignupPage extends BasePage{
         await expect(this.page).toHaveURL('/account_created');
         await expect(this.accountCreatedText).toBeVisible();
     };
+
+    //register a brand-new account through the UI and leave the user logged in
+    async registerNewUser(user: User) {
+        await this.clickNavbarSignUpLoginButton();
+        await expect(this.newUserSignupText).toBeVisible();
+        await this.fillSignupForm(user.name, user.email);
+        await this.clickSignupButton();
+        await this.verifyCreateAccountPageIsVisible();
+        await this.fillAccountInformationForm(user.title, user.name, user.email, user.password, user.dateOfBirth);
+        await this.fillAddressInformationForm(user.address);
+        await this.clickCreateAccountButton();
+        await this.verifyAccountCreatedTextIsVisible();
+        await this.clickContinueButton();
+        await this.verifyUserIsLoggedIn(user.name);
+    };
+
+    //verify the email already exisit error message displayed
+    async verifyEmailAlreadyExisitErrorMessageVisible(){
+        await expect(this.emailAddressAlreadyExistErrorMessage).toBeVisible();
+    }; 
+
 
 };

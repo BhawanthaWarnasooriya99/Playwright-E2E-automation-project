@@ -24,81 +24,34 @@ test.describe('Login Page Tests', () => {
 
     test('4. Verify that a registered user can log in with a valid email and password', async ({loginPage, signupPage, newUser}) => {
         
-        //create a new user account
-        await signupPage.clickNavbarSignUpLoginButton();
-        await expect(signupPage.newUserSignupText).toBeVisible();
-        
-        await signupPage.fillSignupForm(newUser.name, newUser.email);
-        await expect(signupPage.nameInputField).toHaveValue(newUser.name);
-        await expect(signupPage.emailInputField).toHaveValue(newUser.email);
-        
-        await signupPage.clickSignupButton();         
-        await signupPage.verifyCreateAccountPageIsVisible();
-        
-        await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
-        await signupPage.fillAddressInformationForm(newUser.address);
-        
-        await expect(signupPage.firstNameInputField).toHaveValue(newUser.address.firstName);
-        await expect(signupPage.lastNameInputField).toHaveValue(newUser.address.lastName);
-        await expect(signupPage.addressInputField).toHaveValue(newUser.address.address);
-        await expect(signupPage.address2InputField).toHaveValue(newUser.address.address2);
-        await expect(signupPage.countryDropdown).toHaveValue(newUser.address.country);
-        await expect(signupPage.stateInputField).toHaveValue(newUser.address.state);
-        await expect(signupPage.cityInputField).toHaveValue(newUser.address.city);
-        await expect(signupPage.zipcodeInputField).toHaveValue(newUser.address.zipcode);
-        await expect(signupPage.mobileNumberInputField).toHaveValue(newUser.address.mobileNumber);
-        
-        await signupPage.clickCreateAccountButton();
-        await signupPage.verifyAccountCreatedTextIsVisible();
-        await signupPage.clickContinueButton();
-        await signupPage.verifyUserIsLoggedIn(newUser.name);
+        //registered user
+        await signupPage.registerNewUser(newUser);
 
         // Log out, then log in with the same account
         await loginPage.clickLogoutButton();
         await loginPage.fillLoginFieldsAndEnterToSystem(newUser.email, newUser.password);
+        await loginPage.verifyNavigatedToHomePage();
         await loginPage.verifyUserIsLoggedIn(newUser.name);
     });
 
     test('5. Verify that account deleted text visible when clicking the "Delete Account" button', async ({loginPage, signupPage, newUser}) => {
-        //create a new user account
-        await signupPage.clickNavbarSignUpLoginButton();
-        await expect(signupPage.newUserSignupText).toBeVisible();
+        //registered user
+        await signupPage.registerNewUser(newUser);
         
-        await signupPage.fillSignupForm(newUser.name, newUser.email);
-        await expect(signupPage.nameInputField).toHaveValue(newUser.name);
-        await expect(signupPage.emailInputField).toHaveValue(newUser.email);
-        
-        await signupPage.clickSignupButton();         
-        await signupPage.verifyCreateAccountPageIsVisible();
-        
-        await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
-        await signupPage.fillAddressInformationForm(newUser.address);
-        
-        await expect(signupPage.firstNameInputField).toHaveValue(newUser.address.firstName);
-        await expect(signupPage.lastNameInputField).toHaveValue(newUser.address.lastName);
-        await expect(signupPage.addressInputField).toHaveValue(newUser.address.address);
-        await expect(signupPage.address2InputField).toHaveValue(newUser.address.address2);
-        await expect(signupPage.countryDropdown).toHaveValue(newUser.address.country);
-        await expect(signupPage.stateInputField).toHaveValue(newUser.address.state);
-        await expect(signupPage.cityInputField).toHaveValue(newUser.address.city);
-        await expect(signupPage.zipcodeInputField).toHaveValue(newUser.address.zipcode);
-        await expect(signupPage.mobileNumberInputField).toHaveValue(newUser.address.mobileNumber);
-        
-        await signupPage.clickCreateAccountButton();
-        await signupPage.verifyAccountCreatedTextIsVisible();
-        await signupPage.clickContinueButton();
-        await signupPage.verifyUserIsLoggedIn(newUser.name);
-
-        // Log out, then log in with the same account
-        await loginPage.clickLogoutButton();
-        await loginPage.fillLoginFieldsAndEnterToSystem(newUser.email, newUser.password);
-        await loginPage.verifyUserIsLoggedIn(newUser.name);
-
         // Delete the account
         await loginPage.clickDeleteAccountButton();
         await loginPage.verifyAccountDeletedTextIsVisible();
     });
 
+    test('6. Verify login user with incorrect email and password', async({loginPage, newUser}) => {
+
+        await loginPage.clickNavbarSignUpLoginButton();
+        await expect(loginPage.loginToYourAccountText).toBeVisible();
+
+        await loginPage.fillLoginFieldsAndEnterToSystem(newUser.email, newUser.password);
+        await loginPage.verifyLoginErrorIsVisible();
+    
+    });
 
 
 });

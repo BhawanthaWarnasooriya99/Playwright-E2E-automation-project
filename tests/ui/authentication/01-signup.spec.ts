@@ -225,4 +225,30 @@ test.describe('Signup Page Tests', () => {
         await signupPage.clickContinueButton();
     });
 
+    test('12. Verify error Email Address already exist! is visible when regisetering user with exisiting email', async ({signupPage, newUser}) => {
+
+        //register the user so the email exists
+        await signupPage.clickNavbarSignUpLoginButton();
+        await signupPage.fillSignupForm(newUser.name, newUser.email);
+        await signupPage.clickSignupButton();
+        await signupPage.verifyCreateAccountPageIsVisible();
+        await signupPage.fillAccountInformationForm(newUser.title, newUser.name, newUser.email, newUser.password, newUser.dateOfBirth);
+        await signupPage.fillAddressInformationForm(newUser.address);
+        await signupPage.clickCreateAccountButton();
+        await signupPage.verifyAccountCreatedTextIsVisible();
+        await signupPage.clickContinueButton();
+        await signupPage.verifyUserIsLoggedIn(newUser.name);
+
+        //log out, which lands on /login with the signup form visible
+        await signupPage.clickLogoutButton();
+        await expect(signupPage.newUserSignupText).toBeVisible();
+
+        //try to sign up again with the same email
+        await signupPage.fillSignupForm(newUser.name, newUser.email);
+        await signupPage.clickSignupButton();
+
+        await expect(signupPage.page).toHaveURL('/signup');
+        await signupPage.verifyEmailAlreadyExisitErrorMessageVisible();
+    });
+
 });    
