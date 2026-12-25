@@ -26,7 +26,6 @@ export interface Address {
 export interface User {
     name: string;
     email: string;
-
     title: Title;
     password: string;
     dateOfBirth: DateOfBirth;

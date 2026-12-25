@@ -27,6 +27,7 @@ export class BasePage {
 
     //verify the home page is loaded correctly by checking the presence of the "Category" and "Features Items" text
     async verifyHomePageIsLoaded() {
+        await this.page.waitForLoadState('domcontentloaded');
         await expect(this.page).toHaveURL('/');
         await expect(this.page).toHaveTitle('Automation Exercise');
         await expect(this.categoryText).toBeVisible();

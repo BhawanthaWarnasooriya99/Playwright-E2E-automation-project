@@ -2,11 +2,13 @@ import { test as base, expect } from '@playwright/test';
 import { SignupPage } from '../pages/SignupPage';
 import { LoginPage } from '../pages/LoginPage';
 import { createUser, User } from '../test-data/factories/userFactory';
+import { ContactUsPage } from '../pages/ContactUsPage';
 
 type Fixtures = {
     signupPage: SignupPage;
     loginPage: LoginPage;
     newUser: User;
+    contactUsPage: ContactUsPage;
 };
 
 // Third-party ads slow page loads and are not under test
@@ -31,6 +33,10 @@ export const test = base.extend<Fixtures>({
         await use(createUser());       // a fresh user for every test, every browser
     },
     
+    contactUsPage: async ({page}, use) => {
+        await use(new ContactUsPage(page));
+    }
+
 });
 
 

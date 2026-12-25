@@ -1,0 +1,9 @@
+Contact Us - Sample Attachment
+==============================
+
+This is a sample file used by the Playwright automated tests
+to check the file upload on the Contact Us form.
+
+Order reference : TEST-12345
+Issue type      : General enquiry
+Description     : This is test data only. No action is required.
