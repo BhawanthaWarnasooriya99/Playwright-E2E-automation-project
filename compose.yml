@@ -1,0 +1,11 @@
+services:
+  tests:
+    build: .
+    init: true
+    ipc: host #helps stop Chromium crashing from low shared memory.
+    environment:
+      TEST_ENV: ${TEST_ENV:-qa}
+      PLAYWRIGHT_HTML_OPEN: never  #stops the container waiting on the report server after a failure.
+    volumes: #saves the reports to your normal Windows folders.
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
