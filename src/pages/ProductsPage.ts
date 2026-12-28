@@ -1,7 +1,7 @@
 import {expect, Locator, Page} from "@playwright/test";
 import { BasePage } from "./BasePage";
 
-export class ContactUsPage extends BasePage{
+export class ProductsPage extends BasePage{
 
     //Locators
     readonly navbarProductsButton: Locator;
