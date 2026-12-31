@@ -1,5 +1,4 @@
-import { test, expect } from '../../../src/fixtures/baseTest';
-import { ContactUsPage } from '../../../src/pages/ContactUsPage';
+import { test } from '../../../src/fixtures/baseTest';
 import { createContactMessage } from '../../../src/test-data/factories/contactUsFactory';
 
 test.describe('Contact Us Page Tests', () => {
@@ -13,7 +12,7 @@ test.describe('Contact Us Page Tests', () => {
         await contactUsPage.verifyUserNavigatedToTheContactUsPage();
     });
 
-    test('2. Verify success message "Success! Your details have been submitted successfully." is visible ', async ({contactUsPage, page}) => {
+    test('2. Verify success message is visible', async ({contactUsPage}) => {
         await contactUsPage.clicknNavbarContactUsButton();
         await contactUsPage.verifyUserNavigatedToTheContactUsPage();
         await contactUsPage.FillTheGetInTouchForm(createContactMessage());
@@ -23,7 +22,7 @@ test.describe('Contact Us Page Tests', () => {
         
     });
 
-    test('3. Click "Home" button and verify that landed to home page successfully ', async ({contactUsPage, page}) => {
+    test('3. Click Home button and verify that landed to home page successfully', async ({contactUsPage}) => {
         await contactUsPage.clicknNavbarContactUsButton();
         await contactUsPage.verifyUserNavigatedToTheContactUsPage();
         await contactUsPage.FillTheGetInTouchForm(createContactMessage());

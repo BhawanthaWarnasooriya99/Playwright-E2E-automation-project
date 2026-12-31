@@ -15,7 +15,7 @@ test.describe('Products Page Tests', () => {
         await productsPage.verifyAllProductsHeaderTextVisible();
     });
 
-    test('2. Verify that the product list is displayed on the Products page', async ({ productsPage, page }) => {
+    test('2. Verify that the product list is displayed on the Products page', async ({ productsPage}) => {
         await productsPage.clicknNavbarProductsButton();
         await productsPage.verifytheProductPageURL();
         await productsPage.verifyProductListVisible();

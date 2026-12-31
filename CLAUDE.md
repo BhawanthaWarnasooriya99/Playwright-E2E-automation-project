@@ -26,3 +26,4 @@ Playwright + TypeScript UI tests for https://automationexercise.com, using the P
 ## Running
 - Run one spec on one browser first: `npx playwright test <file> --project=chromium`.
 - Never read or print `.env`.
+- After changing code, run `npm run lint` and fix all errors.

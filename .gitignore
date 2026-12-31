@@ -7,3 +7,7 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /.env
+
+# Claude Code and Playwright MCP (personal and temporary files)
+/.claude/settings.local.json
+/.playwright-mcp/

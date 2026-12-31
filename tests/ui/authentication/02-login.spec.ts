@@ -3,7 +3,7 @@ import { test, expect } from '../../../src/fixtures/baseTest';
 test.describe('Login Page Tests', () => {
 
     test.beforeEach(async ({page}) => {
-        await page.goto('/', {waitUntil: 'networkidle'});
+        await page.goto('/', {waitUntil: 'domcontentloaded'});
     });
 
     test('1. Verify that home page is visible successfully', async ({loginPage}) => {
