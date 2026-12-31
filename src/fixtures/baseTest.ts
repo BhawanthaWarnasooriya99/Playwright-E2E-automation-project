@@ -3,12 +3,16 @@ import { SignupPage } from '../pages/SignupPage';
 import { LoginPage } from '../pages/LoginPage';
 import { createUser, User } from '../test-data/factories/userFactory';
 import { ContactUsPage } from '../pages/ContactUsPage';
+import { ProductsPage } from '../pages/ProductsPage';
+import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 
 type Fixtures = {
     signupPage: SignupPage;
     loginPage: LoginPage;
     newUser: User;
     contactUsPage: ContactUsPage;
+    productsPage: ProductsPage;
+    productDetailsPage: ProductDetailsPage;
 };
 
 // Third-party ads slow page loads and are not under test
@@ -35,7 +39,15 @@ export const test = base.extend<Fixtures>({
     
     contactUsPage: async ({page}, use) => {
         await use(new ContactUsPage(page));
-    }
+    },
+
+    productsPage: async ({ page }, use) => {
+        await use(new ProductsPage(page));
+    },
+
+    productDetailsPage: async ({ page }, use) => {
+        await use(new ProductDetailsPage(page));
+    },
 
 });
 
